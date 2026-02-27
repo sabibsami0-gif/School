@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Result</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f2f4f7;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+    .box{
+      background:#fff;
+      padding:25px;
+      width:320px;
+      border-radius:8px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+    .school-header{
+      text-align:center;
+      margin-bottom:20px;
+    }
+    .school-header img{
+      width:70px;
+      margin-bottom:10px;
+    }
+    .school-header h2{
+      font-size:18px;
+      margin:0;
+    }
+    h3{
+      text-align:center;
+      margin-bottom:20px;
+    }
+    input, button{
+      width:100%;
+      padding:10px;
+      margin-bottom:15px;
+      font-size:16px;
+    }
+    button{
+      background:#007bff;
+      color:#fff;
+      border:none;
+      cursor:pointer;
+      border-radius:4px;
+    }
+    button:hover{
+      background:#0056b3;
+    }
+    .error{
+      color:red;
+      text-align:center;
+      display:none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+
+  <!-- School Name & Logo -->
+  <div class="school-header">
+    <img src="image.jpg" alt="BGSS">
+    <h2>Bhashantek Govt. Secondary School</h2>
+  </div>
+
+  <h3>View Result</h3>
+
+  <input type="text" id="studentId" placeholder="Student ID">
+  <input type="number" id="studentClass" placeholder="Class">
+
+  <button onclick="checkResult()">View Result</button>
+
+  <div class="error" id="errorMsg">
+    Invalid Student ID or Class
+  </div>
+</div>
+
+<script>
+  function checkResult(){
+    const studentId = document.getElementById("studentId").value.trim();
+    const studentClass = document.getElementById("studentClass").value.trim();
+
+    if(studentId === "136991221071201" && studentClass === "10"){
+      window.location.href = "result.pdf";
+    }
+    else if(studentId === "136991221071201" && studentClass === "9"){
+      window.location.href = "result2.pdf";
+    }
+    else{
+      document.getElementById("errorMsg").style.display = "block";
+    }
+  }
+</script>
+
+</body>
+</html>
